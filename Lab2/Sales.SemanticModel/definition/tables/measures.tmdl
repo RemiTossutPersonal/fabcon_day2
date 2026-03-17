@@ -1,0 +1,33 @@
+table measures
+	lineageTag: generated-measures-table
+
+	folder sales
+		measure "Sales Amount (LY)" = IF ([Sales Amount] > 0, CALCULATE([Sales Amount], SAMEPERIODLASTYEAR('Calendar'[Date])))
+			formatString: "€"#,0.###############;("€"#,0.###############);"€"#,0.###############
+			lineageTag: 3fa889ae-64b9-4a6e-b0e6-c81c90fd32bf
+
+		measure "Sales Amount Avg per Day" = AVERAGEX(VALUES('Calendar'[Date]), [Sales Amount])
+			formatString: $ #,##0
+			lineageTag: 65842ce7-7176-4106-868e-2e83aaa62b4c
+
+		measure "Sales Amount (12M average)" =
+			VAR v_selDate = MAX('Calendar'[Date])
+			// ...existing code...
+
+		// Add other time-intelligence measures here as needed
+
+	// Add other folders for different measure groups if required
+    folder product
+        measure "# Products" = COUNTROWS('Product')
+            formatString: #,##0
+            lineageTag: 1f8f1a2a-06b6-4989-8af7-212719cf3617
+
+    folder store
+        measure "# Stores" = COUNTROWS('Store')
+            formatString: #,##0
+            lineageTag: 868df9c8-f579-47d1-a776-3d29121df7c7
+
+    folder customer
+        measure "# Customers" = COUNTROWS('Customer')
+            formatString: #,##0
+            lineageTag: a8dc565a-aa9b-40dc-902c-1ba2596b0977
