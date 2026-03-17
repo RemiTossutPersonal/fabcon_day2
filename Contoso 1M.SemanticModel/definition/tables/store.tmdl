@@ -1,0 +1,128 @@
+table store
+	lineageTag: 020e878d-1996-4d9f-b5cd-208681937f20
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 92afe19c-a1bf-4306-a706-f27480d5ffa1
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCode
+		dataType: int64
+		formatString: 0
+		lineageTag: 6482b4b7-e65d-479d-a073-bf87e4461061
+		summarizeBy: count
+		sourceColumn: StoreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeoAreaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f54c8a39-24ac-444f-8845-e346b5e76bef
+		summarizeBy: count
+		sourceColumn: GeoAreaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryCode
+		dataType: string
+		lineageTag: 76c45889-e389-40fa-af45-92fb7e57a706
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: cc00f04c-7a5a-4239-a465-d5d60def9e81
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 093c3fda-1494-4c2d-a455-dd147917995c
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bf647eaa-acea-439e-874e-deb30f297fb2
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		variation Variation
+			isDefault
+			relationship: 8d5a0c8f-f623-42cf-9d9a-bc0c941d01bc
+			defaultHierarchy: LocalDateTable_2622600c-7865-4a3f-ad5b-4c2b2a6fded3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CloseDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8339a5df-b193-4663-9cb6-e31e37d67de0
+		summarizeBy: none
+		sourceColumn: CloseDate
+
+		variation Variation
+			isDefault
+			relationship: c809c8c0-f68f-4738-b7ca-d3513caea873
+			defaultHierarchy: LocalDateTable_937d4199-dee6-475c-8044-d5ec74914636.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Description
+		dataType: string
+		lineageTag: 3b43517e-7cfc-405f-ac38-5da64d62c52c
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column SquareMeters
+		dataType: int64
+		formatString: 0
+		lineageTag: ee0fa08f-255c-455a-8dd7-e19100692140
+		summarizeBy: sum
+		sourceColumn: SquareMeters
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 269f20ac-edb6-4b38-904b-3c7102be04da
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition store = m
+		mode: import
+		source =
+				let
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "store")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"StoreKey", "StoreCode", "GeoAreaKey", "CountryCode", "CountryName", "State", "OpenDate", "CloseDate", "Description", "SquareMeters", "Status"}, {"StoreKey", "StoreCode", "GeoAreaKey", "CountryCode", "CountryName", "State", "OpenDate", "CloseDate", "Description", "SquareMeters", "Status"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"StoreKey", Int64.Type}, {"StoreCode", Int64.Type}, {"GeoAreaKey", Int64.Type}, {"CountryCode", type text}, {"CountryName", type text}, {"State", type text}, {"OpenDate", type date}, {"CloseDate", type date}, {"Description", type text}, {"SquareMeters", Int64.Type}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
