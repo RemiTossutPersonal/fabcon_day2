@@ -1,3 +1,4 @@
+// Test comment added by GitHub Copilot on 2026-03-17
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
@@ -10,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["DataFolder","FolderLoad","currency exchange","customer","date","order rows","orders","product","sales","store"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","TMDL-Extension"]
 
 ref table 'currency exchange'
 ref table DateTableTemplate_86cbd65a-b1ff-4e4c-b9f1-135a26f25e20
