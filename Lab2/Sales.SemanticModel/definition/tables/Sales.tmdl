@@ -26,11 +26,11 @@ table Sales
 			    Sales,
 			    Sales[Quantity]
 			        * ( Sales[Net Price] - Sales[Unit Cost] )
-			)
+			) // Margin
 		formatString: $ #,##0
 		lineageTag: d22a262b-b776-4ccd-b9bd-7ef9c90eba51
 
-	measure '# Sales' = COUNTROWS('Sales')
+	measure '# Sales' = COUNTROWS('Sales') // Total number of sales transactions
 		formatString: #,##02
 		lineageTag: 67791bd1-5f33-4a29-a9ac-be0ad2453fcf
 
